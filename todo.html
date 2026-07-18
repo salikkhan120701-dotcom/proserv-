@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App - Task Manager</title>
+    <link rel="stylesheet" href="styles/todo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-check-circle"></i> Todo App</h1>
+                <p>Organize your tasks efficiently</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <form id="todoForm" class="todo-input-form">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="todoInput" 
+                            class="todo-input" 
+                            placeholder="Add a new task..."
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="add-btn">
+                            <i class="fas fa-plus"></i> Add Task
+                        </button>
+                    </div>
+                    <div class="input-options">
+                        <select id="prioritySelect" class="priority-select">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                        <input type="date" id="dueDateInput" class="due-date-input">
+                    </div>
+                </form>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <i class="fas fa-tasks"></i>
+                    <div>
+                        <p class="stat-label">Total Tasks</p>
+                        <p class="stat-value" id="totalTasks">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check"></i>
+                    <div>
+                        <p class="stat-label">Completed</p>
+                        <p class="stat-value" id="completedTasks">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <p class="stat-label">Pending</p>
+                        <p class="stat-value" id="pendingTasks">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-fire"></i>
+                    <div>
+                        <p class="stat-label">High Priority</p>
+                        <p class="stat-value" id="highPriorityTasks">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">
+                        <i class="fas fa-list"></i> All
+                    </button>
+                    <button class="filter-btn" data-filter="active">
+                        <i class="fas fa-circle"></i> Active
+                    </button>
+                    <button class="filter-btn" data-filter="completed">
+                        <i class="fas fa-check-circle"></i> Completed
+                    </button>
+                    <button class="filter-btn" data-filter="high">
+                        <i class="fas fa-fire"></i> High Priority
+                    </button>
+                </div>
+                <div class="sort-buttons">
+                    <button class="sort-btn" id="sortByDate">
+                        <i class="fas fa-calendar-alt"></i> By Date
+                    </button>
+                    <button class="sort-btn" id="sortByPriority">
+                        <i class="fas fa-sort"></i> By Priority
+                    </button>
+                </div>
+            </div>
+
+            <!-- Todo List Section -->
+            <div class="todo-list-section">
+                <div id="todoList" class="todo-list">
+                    <!-- Todos will be rendered here -->
+                </div>
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <p>No tasks yet. Create one to get started!</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <button id="clearCompletedBtn" class="action-btn action-btn-clear">
+                <i class="fas fa-trash"></i> Clear Completed
+            </button>
+            <button id="clearAllBtn" class="action-btn action-btn-danger">
+                <i class="fas fa-broom"></i> Clear All
+            </button>
+            <button id="exportBtn" class="action-btn action-btn-export">
+                <i class="fas fa-download"></i> Export
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Todo App. All tasks are saved locally in your browser.</p>
+    </footer>
+
+    <script src="scripts/todo.js"></script>
+</body>
+</html>
